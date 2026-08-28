@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <input>
+        <net-file value="network/road.net.xml"/>
+        <route-files value="routes/routes.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="80"/>
+        <step-length value="0.033333"/>
+    </time>
+
+</configuration>

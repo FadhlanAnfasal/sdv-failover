@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: watchdog
+  namespace: sdv-warm
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: watchdog
+
+  template:
+    metadata:
+      labels:
+        app: watchdog
+
+    spec:
+      serviceAccountName: watchdog
+
+      nodeSelector:
+        sdv-role: master
+
+      containers:
+        - name: watchdog
+          image: watchdog:local
+          imagePullPolicy: IfNotPresent
+
+          env:
+            - name: HEARTBEAT_TIMEOUT
+              value: "1.0"
+
+            - name: HEARTBEAT_PORT
+              value: "9999"
+
+            - name: WATCHDOG_NAMESPACE
+              value: "sdv-warm"
+
+            - name: RECOVERY_MODE
+              value: "warm-standby"
+
+            - name: WARM_STANDBY_SERVICE
+              value: "sdv-workload"
+
+            - name: STANDBY_LABEL_SELECTOR
+              value: "app=sdv-workload,failover-state=standby"
+
+            - name: PYTHONUNBUFFERED
+              value: "1"
+
+          ports:
+            - containerPort: 9999
+              protocol: UDP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: watchdog
+  namespace: sdv-warm
+
+spec:
+  selector:
+    app: watchdog
+
+  ports:
+    - protocol: UDP
+      port: 9999
+      targetPort: 9999

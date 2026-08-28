@@ -1,0 +1,2 @@
+experiment,failure_timestamp,active_pod,active_node,standby_pod,standby_uid,standby_node,watchdog_detection_delay_s,service_switch_delay_s,warm_activation_delay_s,failover_delay_s,standby_recreated,service_target_after_failover,service_health
+stf_warm_standby,2026-08-28T08:32:52.790+07:00,sdv-active-7fc8b8666-svxz9,k3d-sdv-cluster-agent-0,sdv-standby-5867646ccf-zgpfs,99dc67ac-b4a1-4b69-9832-a8552a554f42,k3d-sdv-cluster-agent-2,1.272,1.332,1.345,5.546,no,standby,healthy

@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sdv-workload
+  namespace: sdv-stf
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: sdv-workload
+
+  template:
+    metadata:
+      labels:
+        app: sdv-workload
+
+    spec:
+      affinity:
+        nodeAffinity:
+
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: sdv-role
+                    operator: In
+                    values:
+                      - worker-1
+                      - worker-2
+                      - worker-3
+
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: sdv-role
+                    operator: In
+                    values:
+                      - worker-1
+
+      containers:
+        - name: sdv-workload
+          image: sdv-workload:local
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+
+            initialDelaySeconds: 1
+            periodSeconds: 1
+            timeoutSeconds: 1
+            failureThreshold: 3
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: sdv-workload
+  namespace: sdv-stf
+
+spec:
+  selector:
+    app: sdv-workload
+
+  ports:
+    - port: 8000
+      targetPort: 8000

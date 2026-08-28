@@ -1,0 +1,70 @@
+services:
+
+  sdv-workload:
+    build:
+      context: .
+      dockerfile: docker/vehicle-service.Dockerfile
+
+    image: sdv-workload:local
+
+    container_name: sdv-workload
+
+    ports:
+      - "8000:8000"
+
+    networks:
+      - sdv-network
+
+
+  watchdog:
+    build:
+      context: .
+      dockerfile: docker/watchdog.Dockerfile
+
+    image: watchdog:local
+
+    container_name: watchdog
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      WATCHDOG_HOST: "0.0.0.0"
+      WATCHDOG_PORT: "9999"
+      HEARTBEAT_TIMEOUT: "1.0"
+      WATCHDOG_CHECK_INTERVAL: "0.05"
+
+    networks:
+      - sdv-network
+
+
+  heartbeat:
+    build:
+      context: .
+      dockerfile: docker/heartbeat.Dockerfile
+
+    image: heartbeat:local
+
+    container_name: heartbeat
+
+    environment:
+      WORKER_ID: "worker-1"
+      PYTHONUNBUFFERED: "1"
+      VEHICLE_SERVICE_URL:
+        "http://sdv-workload:8000/vehicle-state"
+
+      WATCHDOG_HOST: "watchdog"
+      WATCHDOG_PORT: "9999"
+
+      HEARTBEAT_INTERVAL: "0.033333"
+
+    depends_on:
+      - sdv-workload
+      - watchdog
+
+    networks:
+      - sdv-network
+
+
+networks:
+
+  sdv-network:
+    driver: bridge

@@ -1,0 +1,2 @@
+trial,failure_timestamp,original_pod,original_node,replacement_pod,replacement_node,detection_delay_s,replacement_delay_s,failover_delay_s
+1,2026-08-27T09:51:09.097+07:00,sdv-workload-5cbb58b656-sll94,k3d-sdv-cluster-agent-0,sdv-workload-5cbb58b656-f9zdz,k3d-sdv-cluster-agent-2,49.784,350.977,354.528

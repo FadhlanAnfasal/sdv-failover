@@ -1,0 +1,2 @@
+mode,trials,mean_failover_delay_s,min_failover_delay_s,max_failover_delay_s,stddev_failover_delay_s,mean_detection_delay_s
+k3s_vanilla,1,354.528,354.528,354.528,0.0,49.784

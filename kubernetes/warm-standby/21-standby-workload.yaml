@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sdv-standby
+  namespace: sdv-warm
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: sdv-workload
+      instance: warm-standby
+
+  template:
+    metadata:
+      labels:
+        app: sdv-workload
+        instance: warm-standby
+        failover-state: standby
+
+    spec:
+      nodeSelector:
+        sdv-role: worker-3
+
+      containers:
+        - name: sdv-workload
+          image: sdv-workload:local
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+
+            initialDelaySeconds: 1
+            periodSeconds: 1
+            timeoutSeconds: 1
+            failureThreshold: 3

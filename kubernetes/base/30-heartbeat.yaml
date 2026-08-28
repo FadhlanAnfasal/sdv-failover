@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heartbeat-worker-1
+  namespace: sdv-system
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: heartbeat-worker-1
+
+  template:
+    metadata:
+      labels:
+        app: heartbeat-worker-1
+
+    spec:
+      nodeSelector:
+        sdv-role: worker-1
+
+      containers:
+        - name: heartbeat
+          image: heartbeat:local
+          imagePullPolicy: IfNotPresent
+
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+
+            - name: WORKER_ID
+              value: "worker-1"
+
+            - name: VEHICLE_SERVICE_URL
+              value: "http://sdv-workload:8000/vehicle-state"
+
+            - name: WATCHDOG_HOST
+              value: "watchdog"
+
+            - name: WATCHDOG_PORT
+              value: "9999"
+
+            - name: HEARTBEAT_INTERVAL
+              value: "0.033333"
+
+            - name: PYTHONUNBUFFERED
+              value: "1"

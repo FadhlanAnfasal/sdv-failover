@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes>
+
+    <!-- Software-Defined Vehicle utama -->
+    <vType
+        id="sdv_car"
+        vClass="passenger"
+        guiShape="passenger"
+        accel="2.6"
+        decel="4.5"
+        sigma="0.5"
+        length="5.0"
+        minGap="2.5"
+        maxSpeed="20.0"
+        color="1,0,0"
+    />
+
+    <!-- Kendaraan lalu lintas biasa -->
+    <vType
+        id="traffic_car"
+        vClass="passenger"
+        guiShape="passenger"
+        accel="2.4"
+        decel="4.5"
+        sigma="0.5"
+        length="5.0"
+        minGap="2.5"
+        maxSpeed="18.0"
+        color="0,0,1"
+    />
+
+    <!-- Rute utama -->
+    <route
+        id="route_main"
+        edges="e0 e1"
+    />
+
+    <!-- SDV utama -->
+    <vehicle
+        id="ego_vehicle"
+        type="sdv_car"
+        route="route_main"
+        depart="0"
+        departLane="1"
+    />
+
+    <!-- Traffic environment -->
+    <vehicle
+        id="traffic_01"
+        type="traffic_car"
+        route="route_main"
+        depart="2"
+        departLane="0"
+    />
+
+    <vehicle
+        id="traffic_02"
+        type="traffic_car"
+        route="route_main"
+        depart="4"
+        departLane="2"
+    />
+
+    <vehicle
+        id="traffic_03"
+        type="traffic_car"
+        route="route_main"
+        depart="6"
+        departLane="0"
+    />
+
+    <vehicle
+        id="traffic_04"
+        type="traffic_car"
+        route="route_main"
+        depart="8"
+        departLane="2"
+    />
+
+    <vehicle
+        id="traffic_05"
+        type="traffic_car"
+        route="route_main"
+        depart="10"
+        departLane="1"
+    />
+
+</routes>
